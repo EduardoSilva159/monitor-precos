@@ -1,0 +1,13 @@
+services:  #lista de containers que o Compose vai subir
+  postgres: # nome que eu dei pro servico
+    image: postgres:17 #fala qual imagem usar (Postgres, versão 17)
+    environment:
+      POSTGRES_DB: monitor_precos
+      POSTGRES_USER: monitor
+      POSTGRES_PASSWORD: monitor
+    ports:
+      - "5432:5432"
+    volumes:
+      - dados_postgres:/var/lib/postgresql/data
+volumes:
+  dados_postgres:
